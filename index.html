@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lan="English">
+<head>
+<meta charset="UTF-8">
+<title>PRANK website</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+
+<body>
+    <div class="box1" id="box">
+        <h1> Don't dare to choose no!
+        </h1>
+        <img src="./pngtree-cute-red-devil-cartoon-mascot-png-image_8715825.png">
+        <h1 class="send">Send 10rs</h1>
+        <div class="yes">
+            <a href="./inside.html"><h2>YES</h2></a>
+        </div>
+        <div id="noBtn">
+            <h2>NO</h2>
+        </div>
+    </div>
+    <script>
+    const noBtn = document.getElementById("noBtn");
+    const box = document.querySelector(".box1");
+
+    noBtn.addEventListener("mouseover", () => {
+        // 1. Get the width and height of the yellow box
+        const boxWidth = box.clientWidth;
+        const boxHeight = box.clientHeight;
+
+        // 2. Calculate the maximum available space 
+        // We subtract the button's size so it doesn't pop out the right/bottom side
+        const maxX = boxWidth - noBtn.offsetWidth;
+        const maxY = boxHeight - noBtn.offsetHeight;
+
+        // 3. Generate random coordinates within those box limits
+        const randomX = Math.floor(Math.random() * maxX);
+        const randomY = Math.floor(Math.random() * maxY);
+
+        // 4. Move the button relative to the yellow box
+        noBtn.style.left = randomX + "px";
+        noBtn.style.top = randomY + "px";
+    });
+</script>
+</body>
+</html>
+
